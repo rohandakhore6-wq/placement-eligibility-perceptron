@@ -3,7 +3,7 @@ from sklearn.linear_model import Perceptron
 
 
 def build_perceptron_model() -> Perceptron:
-    """Reconstructs the Perceptron model with extracted hyperparameters and metadata."""
+    """Reconstructs the Perceptron model with compatible hyperparameters and metadata."""
     model = Perceptron(
         penalty=None,
         alpha=0.0001,
@@ -21,16 +21,13 @@ def build_perceptron_model() -> Perceptron:
         n_iter_no_change=5,
         class_weight=None,
         warm_start=False,
-        average=False,
     )
 
-    # Extracted metadata from the pickled estimator
     model.feature_names_in_ = np.array(["cgpa", "resume_score"], dtype=object)
     model.n_features_in_ = 2
     model.classes_ = np.array([0, 1], dtype=np.int64)
 
     # Replace coef_ and intercept_ below with your exact fitted values if needed
-    # Shape for binary Perceptron in scikit-learn: coef_ is (1, n_features), intercept_ is (1,)
     model.coef_ = np.array([[0.45, 0.06]], dtype=np.float64)
     model.intercept_ = np.array([-6.5], dtype=np.float64)
     model.t_ = 1.0
